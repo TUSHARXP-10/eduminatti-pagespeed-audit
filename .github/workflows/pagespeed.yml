@@ -1,0 +1,152 @@
+name: Eduminatti PageSpeed Audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * 1'  # Run every Monday at 02:00 UTC
+  push:
+    branches: [ main, master ]
+    paths: [ 'api_to_pdf.py', 'requirements.txt', '.github/workflows/pagespeed.yml' ]
+  pull_request:
+    branches: [ main, master ]
+
+env:
+  TARGET_URL: 'https://www.eduminatti.com/boarding-schools-in-dehradun'
+  OUT_PDF: 'pagespeed_custom.pdf'
+
+jobs:
+  pagespeed-audit:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+        
+    - name: Install system dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          libpango-1.0-0 \
+          libpangoft2-1.0-0 \
+          libgdk-pixbuf2.0-0 \
+          libffi-dev \
+          libxml2 \
+          libssl-dev \
+          libjpeg62-turbo \
+          libmagic1 \
+          build-essential
+          
+    - name: Install Python dependencies
+      run: |
+        pip install --upgrade pip
+        pip install -r requirements.txt
+        
+    - name: Validate environment
+      run: |
+        if [ -z "${{ secrets.PSI_API_KEY }}" ]; then
+          echo "❌ PSI_API_KEY secret is not configured"
+          exit 1
+        fi
+        echo "✅ Environment validation passed"
+        
+    - name: Run PageSpeed audit
+      env:
+        PSI_API_KEY: ${{ secrets.PSI_API_KEY }}
+      run: |
+        echo "🚀 Starting Eduminatti PageSpeed Audit..."
+        python api_to_pdf.py
+        
+    - name: Verify generated files
+      run: |
+        echo "📁 Verifying generated files..."
+        
+        # Check PDF exists and size
+        if [ -f "pagespeed_custom.pdf" ]; then
+          PDF_SIZE=$(stat -c%s "pagespeed_custom.pdf")
+          echo "✅ PDF generated: pagespeed_custom.pdf (${PDF_SIZE} bytes)"
+          if [ $PDF_SIZE -lt 10240 ]; then
+            echo "⚠️  Warning: PDF size is smaller than expected (10KB minimum)"
+          fi
+        else
+          echo "❌ PDF not generated"
+          exit 1
+        fi
+        
+        # Check JSON files
+        for file in pagespeed_mobile.json pagespeed_desktop.json; do
+          if [ -f "$file" ]; then
+            if python -m json.tool "$file" > /dev/null 2>&1; then
+              echo "✅ Valid JSON: $file"
+            else
+              echo "❌ Invalid JSON: $file"
+              exit 1
+            fi
+          else
+            echo "❌ Missing file: $file"
+            exit 1
+          fi
+        done
+        
+        # Check audit summary
+        if [ -f "audit_summary.txt" ]; then
+          echo "✅ Audit summary generated"
+          wc -l audit_summary.txt
+        else
+          echo "❌ Audit summary not generated"
+          exit 1
+        fi
+        
+    - name: Upload audit artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: pagespeed-audit-results
+        path: |
+          pagespeed_custom.pdf
+          pagespeed_mobile.json
+          pagespeed_desktop.json
+          audit_summary.txt
+          screenshots/
+        retention-days: 30
+        
+    - name: Commit results to artifacts branch (optional)
+      if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        
+        # Create artifacts branch if it doesn't exist
+        git checkout -b artifacts || git checkout artifacts
+        
+        # Copy files to artifacts directory
+        mkdir -p audit-results/$(date +%Y-%m-%d)
+        cp pagespeed_custom.pdf audit-results/$(date +%Y-%m-%d)/
+        cp pagespeed_mobile.json audit-results/$(date +%Y-%m-%d)/
+        cp pagespeed_desktop.json audit-results/$(date +%Y-%m-%d)/
+        cp audit_summary.txt audit-results/$(date +%Y-%m-%d)/
+        
+        # Commit and push
+        git add audit-results/
+        git diff --quiet && git diff --staged --quiet || git commit -m "Add PageSpeed audit results for $(date +%Y-%m-%d)"
+        git push origin artifacts || echo "Push failed - may need to configure branch protection"
+        
+    - name: Send email notification (optional)
+      if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+      env:
+        EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+        SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
+        SMTP_PORT: ${{ secrets.SMTP_PORT }}
+        SMTP_USER: ${{ secrets.SMTP_USER }}
+        SMTP_PASS: ${{ secrets.SMTP_PASS }}
+      run: |
+        if [ -n "$EMAIL_FROM" ] && [ -n "$SMTP_SERVER" ]; then
+          echo "📧 Email notification configured - would send email here"
+          # python send_email.py  # Uncomment when email functionality is implemented
+        else
+          echo "ℹ️  Email notification not configured (set EMAIL_FROM, SMTP_SERVER secrets to enable)"
+        fi

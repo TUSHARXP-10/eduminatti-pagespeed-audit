@@ -1,0 +1,45 @@
+{
+  "lighthouseResult": {
+    "categories": {
+      "performance": {
+        "score": 0.65
+      },
+      "accessibility": {
+        "score": 0.85
+      },
+      "best-practices": {
+        "score": 0.75
+      },
+      "seo": {
+        "score": 0.9
+      }
+    },
+    "audits": {
+      "largest-contentful-paint": {
+        "title": "Largest Contentful Paint",
+        "displayValue": "3.2 s",
+        "score": 0.45
+      },
+      "first-contentful-paint": {
+        "title": "First Contentful Paint",
+        "displayValue": "1.8 s",
+        "score": 0.72
+      },
+      "cumulative-layout-shift": {
+        "title": "Cumulative Layout Shift",
+        "displayValue": "0.12",
+        "score": 0.88
+      },
+      "total-blocking-time": {
+        "title": "Total Blocking Time",
+        "displayValue": "420 ms",
+        "score": 0.58
+      },
+      "speed-index": {
+        "title": "Speed Index",
+        "displayValue": "2.5 s",
+        "score": 0.65
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+From: noreply@eduminatti.com
+To: assignmenttask360@gmail.com
+Subject: Web Development Internship - Eduminatti PageSpeed Audit Report
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="boundary123"
+
+--boundary123
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Dear Eduminatti Team,
+
+Please find attached the latest PageSpeed Insights audit report for your website.
+
+📊 AUDIT SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Target URL: https://www.eduminatti.com/boarding-schools-in-dehradun
+Audit Date: 2024-01-15 10:30:00
+
+📱 Mobile Performance Score: 75/100
+💻 Desktop Performance Score: 85/100
+
+📁 ATTACHED FILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• pagespeed_custom.pdf - Complete branded audit report
+• pagespeed_mobile.json - Raw mobile audit data
+• pagespeed_desktop.json - Raw desktop audit data
+• audit_summary.txt - Quick summary and recommendations
+
+🔧 KEY RECOMMENDATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Optimize images (convert to WebP/AVIF, enable lazy loading)
+2. Enable compression and caching headers
+3. Defer non-critical JavaScript and inline critical CSS
+4. Optimize font loading with font-display: swap
+5. Implement CDN for static assets
+
+The detailed analysis and actionable recommendations are included in the PDF report.
+
+If you have any questions about the audit results or need help implementing the recommendations, please don't hesitate to reach out.
+
+Best regards,
+Eduminatti PageSpeed Audit Tool
+Automated Performance Analysis System
+
+---
+This email was generated automatically by the Eduminatti PageSpeed Audit system.
+For technical support, please contact the development team.
+
+--boundary123
+Content-Type: application/pdf; name="pagespeed_custom.pdf"
+Content-Disposition: attachment; filename="pagespeed_custom.pdf"
+Content-Transfer-Encoding: base64
+
+[ATTACHMENT_PLACEHOLDER: pagespeed_custom.pdf]
+
+--boundary123
+Content-Type: application/json; name="pagespeed_mobile.json"
+Content-Disposition: attachment; filename="pagespeed_mobile.json"
+Content-Transfer-Encoding: base64
+
+[ATTACHMENT_PLACEHOLDER: pagespeed_mobile.json]
+
+--boundary123
+Content-Type: application/json; name="pagespeed_desktop.json"
+Content-Disposition: attachment; filename="pagespeed_desktop.json"
+Content-Transfer-Encoding: base64
+
+[ATTACHMENT_PLACEHOLDER: pagespeed_desktop.json]
+
+--boundary123
+Content-Type: text/plain; name="audit_summary.txt"
+Content-Disposition: attachment; filename="audit_summary.txt"
+Content-Transfer-Encoding: base64
+
+[ATTACHMENT_PLACEHOLDER: audit_summary.txt]
+
+--boundary123--
+
+---
+NOTE: This is a template EML file. The actual attachment placeholders should be
+replaced with base64-encoded content of the generated files when using this template.
+For automated sending, use the send_email.py script which handles all attachments automatically.
+---

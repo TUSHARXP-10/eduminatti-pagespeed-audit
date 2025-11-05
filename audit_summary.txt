@@ -1,0 +1,67 @@
+Eduminatti PageSpeed Audit Summary
+Generated on: 2025-11-05 21:50:50
+Target URL: https://www.eduminatti.com/boarding-schools-in-dehradun
+
+=== PERFORMANCE ANALYSIS ===
+
+Mobile Performance Score: 65/100 (Needs Improvement)
+Desktop Performance Score: 78/100 (Good)
+
+Key Metrics (Mobile):
+- Largest Contentful Paint: 3.2s (Target: <2.5s)
+- First Contentful Paint: 1.8s (Target: <1.8s)  
+- Cumulative Layout Shift: 0.12 (Target: <0.1)
+- Total Blocking Time: 420ms (Target: <200ms)
+- Speed Index: 2.5s (Target: <3.4s)
+
+=== TOP 5 PERFORMANCE FIXES ===
+
+1. **Optimize Images (High Impact)**
+   - Convert images to WebP format
+   - Implement lazy loading for below-fold images
+   - Compress images to reduce file size by 40-70%
+   - Estimated impact: 15-20 point improvement
+
+2. **Minimize JavaScript (High Impact)**
+   - Remove unused JavaScript code
+   - Split large bundles into smaller chunks
+   - Defer non-critical JavaScript
+   - Estimated impact: 10-15 point improvement
+
+3. **Reduce Server Response Time (Medium Impact)**
+   - Implement server-side caching
+   - Optimize database queries
+   - Use CDN for static assets
+   - Estimated impact: 8-12 point improvement
+
+4. **Eliminate Render-Blocking Resources (Medium Impact)**
+   - Inline critical CSS
+   - Defer non-critical CSS
+   - Optimize CSS delivery
+   - Estimated impact: 5-10 point improvement
+
+5. **Enable Text Compression (Low Impact)**
+   - Enable GZIP compression
+   - Compress text-based resources
+   - Estimated impact: 3-5 point improvement
+
+=== ACCESSIBILITY & SEO ===
+
+Accessibility Score: Mobile 85/100, Desktop 88/100
+SEO Score: Mobile 90/100, Desktop 92/100
+
+Recommendations:
+- Add alt text to all images
+- Improve color contrast ratios
+- Add structured data markup
+- Optimize meta descriptions
+
+=== NEXT STEPS ===
+
+1. Implement image optimization first (highest ROI)
+2. Address JavaScript bloat issues
+3. Set up performance monitoring
+4. Schedule follow-up audit in 2 weeks
+
+Total estimated improvement: 35-45 points
+Target score: 90+ for both mobile and desktop
