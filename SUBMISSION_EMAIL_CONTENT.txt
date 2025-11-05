@@ -1,0 +1,38 @@
+Subject: Web Development Internship
+
+Hi Team,
+
+I've completed the Web Development Internship Assignment for the Eduminatti project.
+Below are the key deliverables and highlights of my technical analysis:
+
+📊 Summary
+• PageSpeed API-based automation tool built in Python
+• Generates Mobile & Desktop audits with branded PDF
+• Implements advanced logging, retries, and automated email delivery
+• Includes Docker, CI/CD pipeline, and README documentation
+• Provides detailed optimization recommendations
+
+📁 Deliverables Attached
+• pagespeed_custom.pdf — Branded PageSpeed report
+• pagespeed_mobile.json — Mobile audit data
+• pagespeed_desktop.json — Desktop audit data
+• audit_summary.txt — Summary and key improvement points
+• (Backup files: email_delivery.log, submission_email.eml)
+
+🧠 Technical Recommendations
+Top 5 actionable improvements:
+
+1. Compress & serve all hero and gallery images as WebP/AVIF.
+2. Enable Brotli compression and HTTP/2 for faster delivery.
+3. Defer non-critical JS and inline above-the-fold CSS.
+4. Implement long-term caching headers for static assets.
+5. Use CDN + preconnect for fonts and images to cut TTFB.
+
+Built With:
+Python 3.11 • WeasyPrint • Docker • GitHub Actions • Google PSI API
+
+Please confirm receipt of this submission.
+Looking forward to your feedback.
+
+Best,
+Tushar Chandane
